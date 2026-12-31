@@ -1,6 +1,7 @@
 import './style.css';
 
-const maxRoundTime = 2000;
+const maxRoundTime = 2400;
+const minRoundTime = 500;
 const speedUp = 0.92;
 
 // Every photo in src/img, grouped by the start of its file name.
@@ -79,7 +80,7 @@ function choose(choice) {
     localStorage.setItem('llamaduck-best', best);
     $('#best-display').textContent = best;
   }
-  timeForRound *= speedUp;
+  timeForRound = Math.max(minRoundTime, timeForRound * speedUp);
   startRound();
 }
 
