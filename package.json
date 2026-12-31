@@ -1,0 +1,16 @@
+{
+  "name": "llamaduck",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "images": "bun scripts/images.js",
+    "dev": "bun run images && vite",
+    "build": "bun run images && vite build",
+    "preview": "vite preview",
+    "deploy": "bun run build && gh-pages -d dist"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0",
+    "vite": "^8.4.6"
+  }
+}

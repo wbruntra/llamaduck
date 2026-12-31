@@ -1,0 +1,64 @@
+body {
+  background-color: aqua;
+}
+
+h1 {
+  margin: 0;
+}
+
+#timer {
+  height: 12px;
+}
+
+#timer-bar {
+  width: 0;
+  height: 100%;
+  background: red;
+}
+
+#frame {
+  position: relative;
+  height: 600px;
+  max-height: 60vh;
+  border: 2px solid black;
+}
+
+#picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* no broken-image icon before the first round */
+#picture:not([src]) {
+  visibility: hidden;
+}
+
+#loser-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 90px;
+  text-align: center;
+  color: red;
+  text-shadow: 3px 3px black;
+}
+
+#loser-display[hidden] {
+  display: none;
+}
+
+#loser-reason {
+  font-size: 32px;
+  color: yellow;
+}
+
+.chooser {
+  margin-top: 8px;
+  padding: 8px 24px;
+  font-size: 24px;
+}
