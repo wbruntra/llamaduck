@@ -5,29 +5,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Duck or Llama?</title>
-  <script type="module" crossorigin src="./assets/index-2Uew50gj.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-_JSh4E1w.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/logo-C7wmaHhK.svg">
+  <script type="module" crossorigin src="./assets/index-Dbq2_xTK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-zh2Gu_Kk.css">
 </head>
 
 <body>
   <h1>Duck or Llama?</h1>
   <button id="start-button">START!</button>
-  <p>Hit "f" for DUCK, "j" for LLAMA</p>
-  <p>Hit "s" to start game!</p>
+  <p>Tap the left side for DUCK, the right side for LLAMA</p>
+  <p class="keys">Keys: "f" DUCK, "j" LLAMA, "s" start</p>
   <p>Your score: <span id="score-display">0</span> &nbsp; Best: <span id="best-display">0</span></p>
 
   <div id="timer"><div id="timer-bar"></div></div>
   <div id="frame">
+    <img id="splash" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20400'%3e%3cdefs%3e%3cclipPath%20id='badge'%3e%3ccircle%20cx='200'%20cy='200'%20r='184'/%3e%3c/clipPath%3e%3c/defs%3e%3ccircle%20cx='200'%20cy='200'%20r='184'%20fill='%23ffd84d'/%3e%3cg%20clip-path='url(%23badge)'%20stroke='%232b2140'%20stroke-width='8'%20stroke-linejoin='round'%20stroke-linecap='round'%3e%3cpath%20d='M200%200H400V400H200Z'%20fill='%23ff7a59'%20stroke='none'/%3e%3c!--%20duck,%20facing%20the%20llama%20--%3e%3cpath%20d='M62%20400C62%20330%2080%20300%20100%20272C58%20250%2054%20172%20100%20148C142%20126%20190%20150%20190%20200C190%20236%20172%20258%20154%20270C172%20292%20184%20340%20184%20400Z'%20fill='%23fff'/%3e%3cpath%20d='M168%20190C196%20186%20214%20198%20210%20210C206%20222%20186%20226%20164%20222Z'%20fill='%23ff9f1c'/%3e%3cpath%20d='M102%20150C96%20128%20108%20118%20116%20116C112%20130%20122%20136%20130%20138'%20fill='%23fff'/%3e%3ccircle%20cx='142'%20cy='184'%20r='10'%20fill='%232b2140'%20stroke='none'/%3e%3ccircle%20cx='145'%20cy='181'%20r='3'%20fill='%23fff'%20stroke='none'/%3e%3c!--%20llama,%20facing%20the%20duck%20--%3e%3cpath%20d='M262%20144C246%20108%20250%2070%20266%2062C284%2078%20292%20108%20292%20140Z'%20fill='%23f3dcb4'/%3e%3cpath%20d='M306%20140C310%20100%20326%2070%20344%2066C356%2086%20348%20122%20334%20152Z'%20fill='%23f3dcb4'/%3e%3cpath%20d='M256%20400V250C218%20248%20208%20222%20218%20200C228%20182%20246%20182%20254%20172C254%20148%20274%20128%20300%20132C312%20120%20334%20126%20338%20144C356%20154%20356%20178%20346%20190C360%20250%20340%20290%20346%20400Z'%20fill='%23f3dcb4'/%3e%3cellipse%20cx='244'%20cy='214'%20rx='32'%20ry='27'%20fill='%23fff3da'/%3e%3cpath%20d='M230%20204L240%20212L250%20204M240%20212V222M228%20228Q240%20236%20252%20228'%20fill='none'%20stroke-width='6'/%3e%3ccircle%20cx='286'%20cy='180'%20r='10'%20fill='%232b2140'%20stroke='none'/%3e%3ccircle%20cx='283'%20cy='177'%20r='3'%20fill='%23fff'%20stroke='none'/%3e%3c/g%3e%3ccircle%20cx='200'%20cy='200'%20r='184'%20fill='none'%20stroke='%232b2140'%20stroke-width='12'/%3e%3c/svg%3e" alt="">
     <img id="picture" alt="duck or llama?">
+    <button class="chooser" data-choice="duck"><span>&larr; DUCK</span></button>
+    <button class="chooser" data-choice="llama"><span>LLAMA &rarr;</span></button>
     <div id="loser-display" hidden>
       You lose!
       <div id="loser-reason"></div>
     </div>
-  </div>
-
-  <div id="buttons">
-    <button class="chooser" data-choice="duck">DUCK!</button>
-    <button class="chooser" data-choice="llama">LLAMA!</button>
   </div>
 
 </body>

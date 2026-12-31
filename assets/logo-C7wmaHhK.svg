@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs><clipPath id="badge"><circle cx="200" cy="200" r="184"/></clipPath></defs>
+
+  <circle cx="200" cy="200" r="184" fill="#ffd84d"/>
+
+  <g clip-path="url(#badge)" stroke="#2b2140" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M200 0H400V400H200Z" fill="#ff7a59" stroke="none"/>
+
+    <!-- duck, facing the llama -->
+    <path d="M62 400C62 330 80 300 100 272C58 250 54 172 100 148C142 126 190 150 190 200C190 236 172 258 154 270C172 292 184 340 184 400Z" fill="#fff"/>
+    <path d="M168 190C196 186 214 198 210 210C206 222 186 226 164 222Z" fill="#ff9f1c"/>
+    <path d="M102 150C96 128 108 118 116 116C112 130 122 136 130 138" fill="#fff"/>
+    <circle cx="142" cy="184" r="10" fill="#2b2140" stroke="none"/>
+    <circle cx="145" cy="181" r="3" fill="#fff" stroke="none"/>
+
+    <!-- llama, facing the duck -->
+    <path d="M262 144C246 108 250 70 266 62C284 78 292 108 292 140Z" fill="#f3dcb4"/>
+    <path d="M306 140C310 100 326 70 344 66C356 86 348 122 334 152Z" fill="#f3dcb4"/>
+    <path d="M256 400V250C218 248 208 222 218 200C228 182 246 182 254 172C254 148 274 128 300 132C312 120 334 126 338 144C356 154 356 178 346 190C360 250 340 290 346 400Z" fill="#f3dcb4"/>
+    <ellipse cx="244" cy="214" rx="32" ry="27" fill="#fff3da"/>
+    <path d="M230 204L240 212L250 204M240 212V222M228 228Q240 236 252 228" fill="none" stroke-width="6"/>
+    <circle cx="286" cy="180" r="10" fill="#2b2140" stroke="none"/>
+    <circle cx="283" cy="177" r="3" fill="#fff" stroke="none"/>
+  </g>
+
+  <circle cx="200" cy="200" r="184" fill="none" stroke="#2b2140" stroke-width="12"/>
+</svg>
