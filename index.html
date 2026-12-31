@@ -5,27 +5,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Duck or Llama?</title>
+  <link rel="icon" type="image/svg+xml" href="/src/logo.svg">
 </head>
 
 <body>
   <h1>Duck or Llama?</h1>
   <button id="start-button">START!</button>
-  <p>Hit "f" for DUCK, "j" for LLAMA</p>
-  <p>Hit "s" to start game!</p>
+  <p>Tap the left side for DUCK, the right side for LLAMA</p>
+  <p class="keys">Keys: "f" DUCK, "j" LLAMA, "s" start</p>
   <p>Your score: <span id="score-display">0</span> &nbsp; Best: <span id="best-display">0</span></p>
 
   <div id="timer"><div id="timer-bar"></div></div>
   <div id="frame">
+    <img id="splash" src="/src/logo.svg" alt="">
     <img id="picture" alt="duck or llama?">
+    <button class="chooser" data-choice="duck"><span>&larr; DUCK</span></button>
+    <button class="chooser" data-choice="llama"><span>LLAMA &rarr;</span></button>
     <div id="loser-display" hidden>
       You lose!
       <div id="loser-reason"></div>
     </div>
-  </div>
-
-  <div id="buttons">
-    <button class="chooser" data-choice="duck">DUCK!</button>
-    <button class="chooser" data-choice="llama">LLAMA!</button>
   </div>
 
   <script type="module" src="/src/main.js"></script>

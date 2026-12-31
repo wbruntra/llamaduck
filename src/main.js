@@ -46,6 +46,7 @@ function startGame() {
   timeForRound = maxRoundTime;
   $('#score-display').textContent = score;
   $('#loser-display').hidden = true;
+  $('#splash').hidden = true;
   startRound();
 }
 
@@ -61,7 +62,7 @@ async function startRound() {
 
 function lose(reason) {
   gamePaused = true;
-  $('#loser-reason').textContent = `${reason} It was a ${activeAnimal}. Hit "s" to try again.`;
+  $('#loser-reason').textContent = `${reason} It was a ${activeAnimal}. Tap START to try again.`;
   $('#loser-display').hidden = false;
 }
 
@@ -91,7 +92,14 @@ function tick() {
 
 $('#start-button').addEventListener('click', startGame);
 document.querySelectorAll('.chooser').forEach((button) => {
-  button.addEventListener('click', () => choose(button.dataset.choice));
+  // Answer as soon as the finger lands, without waiting for it to lift.
+  button.addEventListener('pointerdown', (e) => {
+    if (e.button === 0) choose(button.dataset.choice);
+  });
+  // Keyboard and screen reader presses arrive as clicks with no pointer.
+  button.addEventListener('click', (e) => {
+    if (e.detail === 0) choose(button.dataset.choice);
+  });
 });
 
 document.addEventListener('keydown', (e) => {

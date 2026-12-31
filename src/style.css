@@ -1,5 +1,29 @@
+/* Fill the screen, so the picture gets all the room the text leaves over. */
 body {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 8px;
   background-color: aqua;
+  touch-action: manipulation; /* quick taps must not zoom */
+}
+
+p {
+  margin: 8px 0;
+}
+
+#start-button {
+  min-height: 44px;
+  font-size: 20px;
+}
+
+/* no keyboard to speak of on a phone */
+@media (hover: none) and (pointer: coarse) {
+  .keys {
+    display: none;
+  }
 }
 
 h1 {
@@ -7,6 +31,7 @@ h1 {
 }
 
 #timer {
+  flex: none;
   height: 12px;
 }
 
@@ -18,16 +43,31 @@ h1 {
 
 #frame {
   position: relative;
-  height: 600px;
-  max-height: 60vh;
+  flex: 1;
+  min-height: 200px;
+  max-height: 600px;
   border: 2px solid black;
 }
 
 #picture {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* the logo fills the frame until the first game */
+#splash {
+  position: absolute;
+  inset: 5%;
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+#splash[hidden] {
+  display: none;
 }
 
 /* no broken-image icon before the first round */
@@ -42,10 +82,11 @@ h1 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 90px;
+  font-size: clamp(48px, 16vw, 90px);
   text-align: center;
   color: red;
   text-shadow: 3px 3px black;
+  pointer-events: none;
 }
 
 #loser-display[hidden] {
@@ -57,8 +98,52 @@ h1 {
   color: yellow;
 }
 
+/* Invisible touch areas, with a thin dead strip down the middle. */
 .chooser {
-  margin-top: 8px;
-  padding: 8px 24px;
-  font-size: 24px;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48%;
+  display: flex;
+  align-items: flex-end;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chooser[data-choice="duck"] {
+  left: 0;
+}
+
+.chooser[data-choice="llama"] {
+  right: 0;
+  justify-content: flex-end;
+}
+
+.chooser:active {
+  background: rgb(255 255 255 / 0.3);
+}
+
+.chooser span {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.55);
+  color: white;
+  font: bold 18px sans-serif;
+}
+
+/* a phone on its side: shrink the text so the picture still fits */
+@media (max-height: 500px) {
+  h1 {
+    font-size: 20px;
+  }
+
+  p {
+    margin: 2px 0;
+  }
 }
